@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corderito - Tienda Online</title>
+    <link rel="icon" type="image/png" href="diseno-carro-logo-supermercado_23-2148464351.avif">
+
+    <style>
+        /* ------------------------------------- */
+        /* 1. VARIABLES Y ESTILOS BASE */
+        /* ------------------------------------- */
+        :root {
+            --color-primario: #00b894; 	    /* Verde Menta Brillante */
+            --color-secundario: #55efc4; 	/* Verde Pastel Claro */
+            --color-acento: #ff7675; 	    /* Rojo Coral */
+            --color-fondo: #f4f7f6;
+            --color-texto: #2d3436;
+            --sombra-flotante: 0 8px 15px rgba(0, 0, 0, 0.15);
+            --transicion-suave: all 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: rgb(233, 233, 233);
+            color: var(--color-texto);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+        
+         h1 { 
+            color: var(--color-primario); margin-bottom: 0.5em; font-weight: 700;
+        font-size: 3rem;
+     }
+
+         h3 { 
+            color: var(--color-primario); margin-bottom: 0.5em; font-weight: 700; font-size: 2.25rem;
+         }
+
+
+         h2 {font-size: 2.5rem;
+            text-align: center;
+            color:black;
+            margin-bottom: 0.5em;
+            font-weight: 700;
+            padding-top: 10px;
+            margin-top: 30px;
+        background-color: #ffee00;}
+        
+        /* ------------------------------------- */
+        /* 2. HEADER Y NAVEGACIÓN */
+        /* ------------------------------------- */
+        .header-fijo { 
+            position: fixed; top: 0; left: 0; width: 100%; background-color: white; 
+            padding: 10px 5%; box-shadow: var(--sombra-flotante); z-index: 1000; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .logo { font-size: 2em; font-weight: 900; color: var(--color-primario); text-decoration: none; cursor: pointer; }
+        .nav-menu a { color: var(--color-texto); text-decoration: none; margin-left: 20px; padding: 10px 15px; border-radius: 25px; transition: var(--transicion-suave); font-weight: 500; cursor: pointer;}
+        .nav-menu a:hover { background-color: var(--color-secundario); color: white; }
+        .cart-icon { background-color: var(--color-acento); color: white; padding: 8px 15px; border-radius: 25px; font-weight: bold; display: flex; align-items: center; gap: 8px; text-decoration: none; transition: var(--transicion-suave); cursor: pointer; }
+        .cart-icon:hover { background-color: #ff4757; }
+        
+        /* ------------------------------------- */
+        /* 3. ESTRUCTURA DE PÁGINAS */
+        /* ------------------------------------- */
+        .page-content { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------------------------------------- */
+        /* 4. ESTILOS DE HOME Y PRODUCTO */
+        /* ------------------------------------- */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--color-primario), #008a73); 
+            color: white; padding: 60px 40px; border-radius: 16px; margin-bottom: 40px; 
+            text-align: center; box-shadow: var(--sombra-flotante);
+        }
+        .hero-banner h1 { color: white; font-size: 3em; margin-bottom: 10px; }
+        .btn-principal { background-color: var(--color-acento); padding: 15px 35px; font-size: 1.1em; border: none; border-radius: 30px; color: white; cursor: pointer; text-transform: uppercase; text-decoration: none;}
+
+        .destacados-grid, .catalogo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* INICIO DE MODIFICACIONES PARA CENTRAR EL BOTÓN */
+        .producto-card {
+            background: white; 
+            border-radius: 10px; 
+            padding: 20px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s; 
+            border: 1px solid #eee;
+
+            /* Flexbox para centrar y ordenar verticalmente */
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        .producto-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
+        
+        /* Asegura que el texto y el precio sigan centrados */
+        .producto-card h3 { font-size: 1.2em; margin-bottom: 10px; color: var(--color-texto); text-align: center; }
+        .producto-card p { text-align: center; }
+        .producto-card p strong { display: block; font-size: 1.5em; color: var(--color-acento); margin-bottom: 15px; }
+
+        /* Estilo para las imágenes dentro de las tarjetas */
+        .producto-card img {
+            width:50%; 
+            height:auto; 
+            margin: 0 auto 15px auto; /* Centra y da espacio */
+            border-radius:8px;
+            display: block; /* Necesario para que el margin auto funcione correctamente en algunos casos */
+        }
+        
+        .btn { 
+            background-color: var(--color-primario); 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            text-decoration: none; 
+            margin-top: auto; /* IMPORTANTE: Empuja el botón hacia abajo si las tarjetas son de distinta altura */
+            transition: background-color 0.3s ease; /* Transición suave para el hover */
+        }
+        
+        /* HOVER para los botones de añadir al carrito */
+        .btn:hover {
+            background-color: #64b5f6; /* Azul claro */
+        }
+        /* FIN DE MODIFICACIONES PARA CENTRAR EL BOTÓN Y HOVER */
+        
+        /* Detalle */
+        .detalle-container {
+            display: flex; gap: 40px; background: white; padding: 40px; border-radius: 16px;
+            box-shadow: var(--sombra-flotante); margin-top: 20px;
+        }
+        .detalle-imagen { min-width: 40%; max-width: 40%; background: #eee; height: 300px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-style: italic; color: gray;}
+        .detalle-info h2 { font-size: 2.5em; color: var(--color-texto); margin-bottom: 15px; }
+        .detalle-info h4 { font-size: 2em; color: var(--color-acento); margin: 20px 0; }
+        .btn-add { background-color: var(--color-acento); color: white; padding: 15px 35px; border-radius: 30px; border: none; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+        
+        /* Carrito */
+        .carrito-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 30px; }
+        .lista-productos { background-color: white; padding: 30px; border-radius: 16px; box-shadow: var(--sombra-flotante); }
+        .carrito-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px dashed #ddd; font-weight: 500; }
+        
+        .item-details { display: flex; align-items: center; gap: 15px; width: 60%; }
+        .item-nombre { font-weight: 600; color: var(--color-texto); flex-grow: 1; }
+        .item-total-precio { color: var(--color-acento); font-weight: 700; flex-shrink: 0; }
+        
+        /* Controles de Cantidad */
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .qty-controls button {
+            background: var(--color-secundario);
+            color: var(--color-texto);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 900;
+            transition: background 0.2s;
+        }
+        .qty-controls button:hover {
+            background: var(--color-primario);
+            color: white;
+            
+        }
+
+        .btn-quitar { background-color: #dfe6e9; color: #000000; padding: 5px 10px; font-size: 0.8em; border-radius: 5px; border: none; cursor: pointer; margin-left: 15px;}
+
+        /* Resumen Total */
+        .resumen-total { background-color: var(--color-secundario); color: rgb(0, 0, 0); padding: 30px; border-radius: 16px; box-shadow: var(--sombra-flotante); height: fit-content; text-align: center; }
+        .resumen-total h3 { color: rgb(0, 0, 0); }
+        .total-final { font-size: 2.5em; color: rgb(0, 0, 0); font-weight: 900; margin: 20px 0; 
+              background: linear-gradient(135deg, var(--color-primario), #008a73); 
+            color: white; padding: 60px 40px; border-radius: 16px; margin-bottom: 40px; 
+            text-align: center; box-shadow: var(--sombra-flotante);
+      }
+       .btn-checkout {
+    /* Color de fondo inicial (ej. un verde) */
+    background-color: #008a73; 
+    /* Color del texto */
+    color: white; 
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    /* ¡Importante! Hace que la transición sea suave en 0.3 segundos */
+    transition: background-color 0.3s ease; 
+}
+
+/* --- 2. Estilos :hover (Cuando el cursor está encima) --- */
+.btn-checkout:hover {
+    background-color: #ff0000; }
+    
+
+
+            
+            
+            
+      
+           
+        .carrito-vacio { text-align: center; padding: 50px; color: gray; }
+        
+        /* Media Query simple */
+        @media (max-width: 1000px) {
+            .carrito-grid { grid-template-columns: 1fr; }
+            .carrito-item { flex-direction: column; align-items: flex-start; padding: 15px; }
+            .item-details { width: 100%; margin-bottom: 10px; }
+            .qty-controls { justify-content: flex-start; margin-top: 5px; }
+            .item-total-precio { align-self: flex-end; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-fijo">
+      <img 
+          src="diseno-carro-logo-supermercado_23-2148464351.avif" 
+          alt="Logo de Corderito-Supermercado"
+          title="Supermercado"
+          width="50px"
+          height="50px"
+        >
+      </a>  <a onclick="showPage('home')" class="logo">Corderito-Supermercado Online</a>
+        <nav class="nav-menu">
+            <a onclick="showPage('home')">Inicio</a>
+            <a onclick="showPage('home'); setTimeout(() => document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }), 100);">Catálogo</a>
+           <a href="index.html"> 
+        
+        </nav>
+        <a onclick="showPage('cart')" class="cart-icon">
+             🛒 Carrito (<span id="cartCount">0</span>)
+        </a>
+    </header>
+
+    <main class="page-content">
+        
+        <section id="home" class="page-section active">
+            
+            <div class="hero-banner">
+                <h1>Tu Compra Semanal a solo un click.</h1>
+                <p>Entrega en 24 horas.</p>
+                <button class="btn-principal" onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });">
+                    ¡Explorar folleto!
+                </button>
+            </div>
+
+            <h2 style=>🔥MEJORES OFERTAS!!!!</h2>
+            <div class="destacados-grid">
+                
+                <div class="producto-card">
+                    <h3>Pack Leche Desnatada 3x2</h3>
+                    <p>Leche desnatada.</p>
+                    <p><strong>3.99€</strong></p>
+                    <img src="leche.webp" alt="Pack Leche Desnatada" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+                    <button class="btn" onclick="showPage('detail1')">Ver Detalle</button>
+                </div>
+
+                <div class="producto-card">
+                    <h3>Tomates Cherry (250g)</h3>
+                    <p>Cosecha palaciega.</p>
+                    <p><strong>2.50€</strong></p>
+                    <img src="Tomate-cherry-clamshell-500-g.webp" alt="Tomates Cherry" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+                    <button class="btn" onclick="showPage('detail2')">Ver Detalle</button>
+                </div>
+
+            </div>
+
+            <h2 id="catalogo" style="margin-top: 60px;">🛍️ Catálogo</h2>
+            
+            <h3 style="margin-top: 30px;">🍎 Frutas y Verduras</h3>
+            <div class="catalogo-grid">
+                <div class="producto-card">
+                    <h3>Manzanas rojas(1kg)</h3>
+                    <p><strong>1.99€</strong></p>
+                    <img src="manzanas.jpg" alt="Manzanas Fuji" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+                    <button class="btn" onclick="addProductToCart('Manzanas Fuji (1kg)', 1.99)">Añadir al Carrito</button>
+                </div>
+                <div class="producto-card">
+                    <h3>Plátanos (1kg)</h3>
+                    <p><strong>0.89€</strong></p>
+                    <img src="platano-de-canarias-1kg-aprox.jpg" alt="Plátanos" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+                    <button class="btn" onclick="addProductToCart('Plátanos (1kg)', 0.89)">Añadir al Carrito</button>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">🥛 Lácteos y Huevos</h3>
+            <div class="catalogo-grid">
+                <div class="producto-card">
+                    <h3>Yogurt Natural (6ud)</h3>
+                    <p><strong>2.50€</strong></p>
+                    <img src="yogur.jpg" alt="Yogurt Natural" style="width: 50%; height:auto; margin-bottom:15px; border-radius:8px;"> 	
+                    <button class="btn" onclick="addProductToCart('Yogurt Natural (6ud)', 2.50)">Añadir al Carrito</button>
+                </div>
+                <div class="producto-card">
+                    <h3>Huevos XL (12ud)</h3>
+                    <p><strong>3.15€</strong></p>
+                    <img src="huevos.jpg" alt="Huevos XL" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+                    <button class="btn" onclick="addProductToCart('Huevos XL (12ud)', 3.15)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="detail1" class="page-section">
+            <a onclick="showPage('home')" style="text-decoration: none; color: gray; cursor: pointer;">&larr; Volver al Catálogo</a>
+            
+            <div class="detalle-container">
+                <div class="detalle-imagen">
+                     <img src="leche.webp" alt="Pack Leche Desnatada" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+                </div>
+                <div class="detalle-info">
+                    <h2 id="detail1Name">Pack Leche Desnatada</h2>
+                    <p style="color: var(--color-primario); font-weight: 600;">⭐⭐⭐⭐ (120 Opiniones)</p>
+                    <p style="margin-top: 20px;">Leche desnatada, baja en grasas y rica en calcio.</p>
+                    <ul><li> 6 x 1 Litro</li><li>Desnatada</li></ul>
+                    <h4>Precio: <span id="detail1Price">3.99€</span></h4>
+                    
+                    <button class="btn-add" onclick="addProductToCart('Pack Leche Desnatada', 3.99)">Añadir al Carrito</button>
+                </div>
+               
+            </div>
+        </section>
+        
+          <section id="detail2" class="page-section">
+            <a onclick="showPage('home')" style="text-decoration: none; color: gray; cursor: pointer;">&larr; Volver al Catálogo</a>
+            
+            <div class="detalle-container">
+                <div class="detalle-imagen">
+                  <img src="Tomate-cherry-clamshell-500-g.webp" alt="Tomates Cherry" style="width:50%; height:auto; margin-bottom:15px; border-radius:8px;">
+
+                </div>
+                <div class="detalle-info">
+                    <h2 id="detail2Name">Tomates Cherry Frescos (250g)</h2>
+                    <p style="color: var(--color-primario); font-weight: 600;">⭐⭐⭐⭐⭐ (25 Opiniones)</p>
+                    <p style="margin-top: 20px;">Del campo a tu mesa.</p>
+                    <ul><li>De la comarca Andaluza de Los Palacios</li><li> 250g</li></ul>
+                    <h4>Precio: <span id="detail2Price">2.50€</span></h4>
+                    
+                    <button class="btn-add" onclick="addProductToCart('Tomates Cherry (250g)', 2.50)">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+       
+
+        <section id="cart" class="page-section">
+            <a onclick="showPage('home')" style="text-decoration: none; color: gray; cursor: pointer;">&larr; Seguir Comprando</a>
+            <h2 style="color: var(--color-acento); margin-top: 20px;">🛒 Resumen de tu Carrito</h2>
+            
+            <div class="carrito-grid">
+                <div class="lista-productos" id="cartList">
+                    </div>
+                
+                <div class="resumen-total">
+                    <h3>Total a Pagar</h3>
+                    <p>Subtotal: <span id="cartSubtotal">0.00€</span></p>
+                    <p>Envío: <span id="cartShipping">0.00€</span></p>
+                    <div class="total-final">
+                        <span id="cartTotal">0.00€</span>
+                    </div>
+                    <button class="btn-checkout" onclick="checkout()">
+                        Finalizar Compra
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
